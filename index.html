@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 RE : PLAY SEOUL — 발표</title>
+<!-- 공통 틀 + 한강 무대(1~3장) + 장별 css. 외부 CDN 없음 -->
+<link rel="stylesheet" href="css/deck.css?v=20261218c">
+<link rel="stylesheet" href="css/scene.css?v=20261218c">
+<link rel="stylesheet" href="css/ch02_rewind.css?v=20261218c">
+<link rel="stylesheet" href="css/ch03_year.css?v=20261218c">
+<link rel="stylesheet" href="css/ch04_data.css?v=20261218c">
+<link rel="stylesheet" href="css/bridge_lim.css?v=20261218g">
+<link rel="stylesheet" href="css/ch05_method.css?v=20261218h">
+<link rel="stylesheet" href="css/ch06_forecast.css?v=20261218c">
+<link rel="stylesheet" href="css/ch08_ending.css?v=20261218k">
+</head>
+<body>
+
+<!--
+  발표 전체 = 장 <section class="chapter"> 를 위에서 아래로 이어 붙인 한 페이지.
+  · 스크롤 연동 장: class="chapter scrolly" + style="--len: 500vh"(길수록 천천히)
+    안쪽 .stage 가 화면에 고정(sticky)되고, js/scrolly.js 가 진행도 0→1 을 장 스크립트에 넘긴다.
+  · 순서(2026-12-17 20:43): 01 타이틀 → 02 되감기(둘 다 #ch02 한 무대) → 03 데이터(#ch04).
+  · 겨울 밤 한강 무대(하늘·배경·러니)는 js/scene.js 가 frame 맨 아래에 그려 넣는다.
+  · 다음 장은 ch04 아래에 이어 붙인다.
+-->
+
+<!-- (보류 2026-12-17 20:43) 인사 장 ch01: 섹션만 뺌. 되살리려면 README '보류' 참고 -->
+
+<!-- ═══════════ 01 타이틀 + 02 되감기 (한 무대, js/ch02_rewind.js) ═══════════ -->
+<section class="chapter scrolly" id="ch02" data-chapter="ch02_rewind" style="--len: 560vh">
+  <div class="stage">
+    <div class="frame" id="rw">
+      <!-- (하늘·배경·눈·러니는 scene.js 가 여기 맨 아래에 넣음) -->
+
+      <!-- 01 타이틀 (첫 화면). 스크롤하면 지직거리며 흐려지고 되감기로 넘어감 -->
+      <div class="yr-veil" id="rwVeil"></div>
+      <div class="yr-text">
+        <p class="yr-q" id="yrQ">올 한해는 어땠을까요??</p>
+        <h1 class="yr-logo" id="yrLogo" aria-label="2026 유동인구 데이터로 보는 RE : PLAY SEOUL">
+          <span class="yr-year">2026</span>
+          <span class="yr-main"><span class="yr-ins" aria-hidden="true" style="position:relative;display:inline-block;width:0;height:0;vertical-align:top;letter-spacing:0"><!-- 교정부호 ∨ 삽입: 2026 과 RE 사이에 '유동인구 데이터로 보는' (css/ch03_year.css 아래) -->
+              <span class="yr-ins-txt" style="position:absolute;left:0;bottom:1.25cqw;white-space:nowrap;font-size:3.6cqw;font-weight:400;line-height:1;color:#FF5A5F;font-family:'Nanum Pen Script','나눔손글씨 펜','Nanum Brush Script','Apple SD Gothic Neo',sans-serif;transform:translateX(-62%) rotate(-6deg);transform-origin:70% 100%;text-shadow:0 0 .5cqw rgba(5,9,26,.55)">유동인구 데이터로 보는</span>
+              <svg class="yr-ins-mark" viewBox="0 0 40 40" width="40" height="40" style="position:absolute;left:-1.5cqw;top:-1.7cqw;width:3cqw;height:3cqw;overflow:visible"><path pathLength="1" fill="none" stroke="#FF5A5F" stroke-width="3.4" stroke-linecap="round" d="M5 5 C9 13 13 23 19.5 35 C23 25 29 14 36.5 2.5 L38 1"/></svg>
+            </span>RE<span class="yr-colon">:</span>PLAY</span>
+          <span class="yr-city">SEOUL</span>
+        </h1>
+      </div>
+
+      <!-- VHS 효과 -->
+      <div class="rw-vhs">
+        <div class="rw-scan"></div>
+        <div class="rw-band" id="rwBand"></div>
+        <div class="rw-tears" id="rwTears"></div>
+      </div>
+      <div class="rw-flash" id="rwFlash"></div>
+
+      <!-- 화면 글자(OSD) -->
+      <div class="osd osd-mode" id="osdMode">▶ PLAY</div>
+      <div class="osd osd-tc"   id="osdTc">SP 00:00:00</div>
+
+      <div class="rw-date">
+        <div class="rw-date-num" id="dateNum">2026.12.18</div>
+        <div class="rw-date-sub" id="dateSub">DEC · 겨울</div>
+      </div>
+
+      <div class="rw-rewind" id="rwRewind"><span class="rw-rewind-ico">◀◀</span> REWIND</div>
+
+      <!-- 도착 문구 (placeholder — 여기 글만 바꾸면 됨) -->
+      <div class="rw-arrive" id="rwArrive">
+        <div class="rw-arrive-date">2026.01.01</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- (2026-12-17 20:43) 옛 3장 ch03 타이틀은 맨 앞 #rw 안으로 옮김 -->
+
+<!-- ═══════════ 03 · 어떤 데이터를 어떤 목적으로 썼나 (섹션 id 는 ch04 그대로) ═══════════ -->
+<!-- 카드 내용은 js/ch04_data.js 맨 위 DATA 에서 고친다 -->
+<section class="chapter scrolly" id="ch04" data-chapter="ch04_data" style="--len: 700vh">
+  <div class="stage">
+    <div class="frame" id="dt">
+      <div class="dt-grid-bg"></div>
+      <header class="dt-head">
+        <div class="dt-kicker">03 · DATA</div>
+        <h2 class="dt-title">어떤 데이터를, 어디에 썼나</h2>
+      </header>
+      <div class="dt-legend"><span class="dt-badge dt-badge-tab">Tableau 해커톤 제공</span>해커톤이 준 데이터<span class="gap"></span><span class="dt-badge dt-badge-ext">외부 출처</span>서울 열린데이터광장 등에서 따로 구한 데이터</div>
+      <nav class="dt-rail" id="dtRail"></nav>
+      <div class="dt-stage" id="dtStage"></div>
+      <div class="dt-sum" id="dtSum"></div>
+      <div class="dt-runner" id="dtRunner"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 04 · 기존 데이터 분석하기 — 대시보드 1(유진님 EDA) 자리 (id dash0, 12/18 추가). data-src 는 게시 후 바꿔 넣는다 ═══════════ -->
+<section class="chapter dash" id="dash0" data-chapter="dash0">
+  <div class="stage">
+    <div class="frame dash-frame">
+      <div class="dt-grid-bg"></div>
+      <div class="dash-kicker dt-kicker">04 · 기존 데이터 분석하기</div>
+      <div class="dash-slot" id="dash0Slot" data-src="https://prod-apnortheast-a.online.tableau.com/t/hyu/views/EDA/1" data-size="1000x800"><p>대시보드 1</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 브리지(장 번호 없음) — 대시보드 1의 한계 → 05 '붐볐다'의 기준 (id lim0, js/bridge_lim.js, 12/18 12:20 사용자 확정) ═══════════ -->
+<section class="chapter scrolly" id="lim0" data-chapter="lim0" style="--len: 240vh">
+  <div class="stage">
+    <div class="frame lim-frame" id="lim">
+      <div class="dt-grid-bg"></div>
+      <div class="lim-box">
+        <div class="lim-head" id="limHead">대시보드 1의 한계</div>
+        <p class="lim-l" id="limL1">총량만 보면 → <b class="lim-r">늘 붐비는 곳</b>이 늘 1등</p>
+        <p class="lim-sub" id="limSub">강남구 · 송파구</p>
+        <p class="lim-l" id="limL2">그래서 → <b class="lim-t">'평소 대비'</b> 얼마나 늘었는지가 필요합니다</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 05 · METHOD — '붐볐다'의 기준 (섹션 id ch05, js/ch05_method.js) ═══════════ -->
+<!-- 문구 = 사용자 확정 v2(2026-12-17 21:15, 개조식·화살표) 그대로. 스크롤 한 칸 = 정보 하나(data-beat = 등장하는 박자) -->
+<section class="chapter scrolly" id="ch05" data-chapter="ch05_method" style="--len: 1500vh">
+  <div class="stage">
+    <div class="frame" id="mt">
+      <div class="dt-grid-bg"></div>
+      <header class="mt-head" id="mtHead">
+        <div class="dt-kicker">05 · METHOD</div>
+        <h2 class="mt-title">'붐볐다'의 기준</h2>
+      </header>
+      <div class="mt-intro" id="mtIntro">
+        <div class="dt-kicker">05 · METHOD</div>
+        <h2>'붐볐다'의 기준</h2>
+      </div>
+      <nav class="mt-rail" id="mtRail">
+        <div class="mt-step"><span class="n">1</span>평소값</div>
+        <div class="mt-step"><span class="n">2</span>얼마나 늘었나</div>
+        <div class="mt-step"><span class="n">3</span>급증 기준</div>
+        <div class="mt-step"><span class="n">4</span>붐빈 곳</div>
+        <div class="mt-step"><span class="n">5</span>예시</div>
+      </nav>
+
+      <div class="mt-stage">
+        <!-- 단계 1 · 박자 1~5 -->
+        <section class="mt-panel mt-split" data-from="1" data-to="5">
+          <div class="mt-text">
+            <p class="mt-h">평소값</p>
+            <p class="mt-line" data-beat="1">(같은 요일 · 같은 동네)</p>
+            <p class="mt-line" data-beat="2">앞뒤 4주, 총 8일의</p>
+            <p class="mt-line mt-key" data-beat="3">중앙값 <i>→</i> <b class="k-g">평소값</b></p>
+            <p class="mt-line mt-sub" data-beat="4">· 평균 ✕ 중앙값 ○ <i>→</i> 행사 하루가 끼어도 기준 유지</p>
+            <p class="mt-line mt-sub" data-beat="5">· 공휴일 <i>→</i> 일요일과 비교 / 연휴 <i>→</i> 비교 제외</p>
+            <p class="mt-line mt-note" data-beat="5">공휴일: 쉬는 날은 일요일처럼 움직임 → 예) 어린이날 5/5(화)는 앞뒤 4주 일요일과 비교<br>연휴: 설·추석처럼 공휴일 낀 연속 휴일은 다른 날 '평소값' 계산에서 빼고, 그날 자체는 평범한 날 기준으로 판정</p>
+          </div>
+          <div class="mt-fig" id="mtFig1"></div>
+        </section>
+        <!-- 단계 2 · 박자 6~8 -->
+        <section class="mt-panel mt-split" data-from="6" data-to="8">
+          <div class="mt-text">
+            <p class="mt-h">얼마나 늘었나</p>
+            <p class="mt-line mt-key" data-beat="7">그날 인구 ÷ 평소값 <i>→</i> <b class="k-o">급증배수</b></p>
+            <p class="mt-line mt-key" data-beat="8">그날 인구 − 평소값 <i>→</i> <b class="k-o">증가인원</b></p>
+          </div>
+          <div class="mt-fig" id="mtFig2"></div>
+        </section>
+        <!-- 단계 3 · 박자 9~11 -->
+        <section class="mt-panel" data-from="9" data-to="11">
+          <p class="mt-h">급증 기준 <span class="mt-cond mt-line" data-beat="9">(두 조건 모두 + 비교 8일 최댓값 초과)</span></p>
+          <table class="mt-table">
+            <thead><tr class="mt-line" data-beat="9"><th></th><th>급증</th><th class="big">대형 급증</th></tr></thead>
+            <tbody>
+              <tr class="mt-line" data-beat="10"><th>행정동</th><td>1.15배 · +1,000명</td><td class="big">1.3배 · +3,000명</td></tr>
+              <tr class="mt-line" data-beat="11"><th>250m 격자</th><td>1.3배 · +300명</td><td class="big">1.5배 · +1,000명</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <!-- 단계 4 · 박자 12~14 -->
+        <section class="mt-panel mt-split" data-from="12" data-to="14">
+          <div class="mt-text">
+            <p class="mt-h">붐빈 곳</p>
+            <p class="mt-line mt-key" data-beat="13">맞닿은 급증 격자 <i>→</i> 하나의 <b class="k-g">'붐빈 곳'</b></p>
+            <p class="mt-line mt-key" data-beat="14">주변 1km 행사 <i>→</i> <b class="k-o">연결</b></p>
+          </div>
+          <div class="mt-fig" id="mtFig4"></div>
+        </section>
+        <!-- 단계 5 · 박자 15~17 -->
+        <section class="mt-panel mt-split" data-from="15" data-to="17">
+          <div class="mt-text">
+            <p class="mt-h">예시 — 2026.09.05 여의동</p>
+            <p class="mt-line mt-num" data-beat="15">평소 <b class="k-g">67,501명</b></p>
+            <p class="mt-line mt-num" data-beat="16"><i>→</i> 그날 <b class="k-o" id="mtCount">130,950</b><b class="k-o">명</b></p>
+            <p class="mt-line mt-emph" data-beat="17"><span>1.94배</span><span>+63,449명</span><span class="hot">대형 급증</span></p>
+            <p class="mt-line mt-event" data-beat="17">(서울세계불꽃축제)</p>
+          </div>
+          <div class="mt-fig" id="mtFig5"></div>
+        </section>
+      </div>
+
+      <p class="mt-next" id="mtNext">이 기준으로, 2026 서울 다시 재생 ▶</p>
+      <div class="dt-runner" id="mtRunner"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 06 · RECAP 대시보드 2(환우님 3D) 자리 (id dash1) — 나중에 Tableau 임베드를 .dash-slot 안에 넣는다 ═══════════ -->
+<section class="chapter dash" id="dash1" data-chapter="dash1">
+  <div class="stage">
+    <div class="frame dash-frame">
+      <div class="dt-grid-bg"></div>
+      <div class="dash-kicker dt-kicker">06 · RECAP</div>
+      <div class="dash-slot" id="dash1Slot" data-src="https://prod-apnortheast-a.online.tableau.com/t/hyu/views/3D__3_/3D_1" data-tabs="1" data-size="1500x935" data-start="서울 인구 급증 3D" data-bg="#EEF2F8"><p>대시보드 2 — 올해 recap</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 07 · FORECAST — 이번 연말 (섹션 id ch06, js/ch06_forecast.js) ═══════════ -->
+<!-- 문구 = b_ch06_copy.md (사용자 21:26 확정) 그대로. 줄마다 data-beat = 스크롤 몇 번째 박자에 나오는지 -->
+<section class="chapter scrolly" id="ch06" data-chapter="ch06_forecast" style="--len: 1360vh">
+  <div class="stage">
+    <div class="frame" id="fc">
+      <div class="dt-grid-bg"></div>
+      <header class="mt-head" id="fcHead">
+        <div class="dt-kicker">07 · FORECAST</div>
+        <h2 class="mt-title">이번 연말, 서울은 어디로 향할까요?</h2>
+      </header>
+      <div class="mt-intro" id="fcIntro">
+        <div class="dt-kicker">07 · FORECAST</div>
+        <h2>이번 연말, 서울은 어디로 향할까요?</h2>
+      </div>
+      <nav class="mt-rail" id="fcRail">
+        <div class="mt-step"><span class="n">1</span>데이터셋</div>
+        <div class="mt-step"><span class="n">2</span>평소값 알아보기</div>
+        <div class="mt-step"><span class="n">3</span>해마다 → 증가인원</div>
+        <div class="mt-step"><span class="n">4</span>최근일수록 무겁게</div>
+        <div class="mt-step"><span class="n">5</span>상위 30 + 키워드 매칭</div>
+        <div class="mt-step"><span class="n">6</span>3가지로 분류</div>
+      </nav>
+
+      <div class="mt-stage">
+        <!-- 단계 1 · 박자 1~4 -->
+        <section class="mt-panel mt-split" data-from="1" data-to="4">
+          <div class="mt-text">
+            <p class="mt-h">데이터셋</p>
+            <p class="mt-line mt-sub fc-ds" data-beat="1">· 행정동 생활인구 — 2023 · 2024 · 2025년 12월 <i>→</i> <b class="k-g">지난 3번의 연말</b></p>
+            <p class="mt-line mt-note" data-beat="1">출처 · Tableau 해커톤 제공 「02 유동인구 수치」(서울시 생활인구)</p>
+            <p class="mt-line mt-sub fc-ds" data-beat="2">· SNS 웹 크롤링 — 2026 연말 트렌드 키워드 25개 <i>→</i> <b class="k-o">올해의 변수</b></p>
+            <p class="mt-line mt-sub fc-ex" data-beat="3">(예: 크리스마스마켓 · 서울빛초롱 · 별마당 트리 · 치이카와 · 과일모찌)</p>
+            <p class="mt-line mt-note" data-beat="3">출처 · SNS·웹 크롤링 (팀 자체 수집)</p>
+            <p class="mt-line mt-sub fc-ds" data-beat="4">· 행정동 경계 <i>→</i> <b class="k-t">지도</b></p>
+            <p class="mt-line mt-note" data-beat="4">출처 · Tableau 해커톤 제공 「03 전국 행정동 경계」</p>
+          </div>
+          <div class="mt-fig" id="fcFig1"></div>
+        </section>
+        <!-- 단계 2 · 박자 5 (12/18 사용자 11:06): 2주를 날짜별로, 3년 같은 날짜 비교 -->
+        <section class="mt-panel mt-split" data-from="5" data-to="5">
+          <div class="mt-text">
+            <p class="mt-h">평소값 알아보기</p>
+            <p class="mt-line mt-key" data-beat="5">예측 기간: 12/18 ~ 12/31 (2주) <i>→</i> <b class="k-g">하루씩 날짜별로</b></p>
+            <p class="mt-line mt-sub" data-beat="5">· 평소값 <i>→</i> 05 '붐볐다의 기준'과 같은 방식 (같은 동·같은 요일, 앞뒤 4주 중앙값)</p>
+            <p class="mt-line mt-key" data-beat="5">2023 · 2024 · 2025 <i>→</i> <b class="k-o">같은 날짜 비교</b></p>
+          </div>
+          <div class="mt-fig" id="fcFig2"></div>
+        </section>
+        <!-- 단계 3 · 박자 6~7 -->
+        <section class="mt-panel mt-split" data-from="6" data-to="7">
+          <div class="mt-text">
+            <p class="mt-h">해마다 <i class="fc-hi">→</i> 증가인원</p>
+            <p class="mt-line mt-key" data-beat="6">그날 인구 − 평소값 <i>→</i> <b class="k-o">증가인원</b></p>
+            <p class="mt-line mt-sub" data-beat="6">(04장 기준 그대로)</p>
+            <p class="mt-line mt-key" data-beat="7">2023 · 2024 · 2025 <i>→</i> <b class="k-g">동마다 3개 값</b></p>
+          </div>
+          <div class="mt-fig" id="fcFig3"></div>
+        </section>
+        <!-- 단계 4 · 박자 8~10 : 막대 너비 같음, 높이 = 가중치 1:2:3 (사용자 12/18 11:07) -->
+        <section class="mt-panel mt-split" data-from="8" data-to="10">
+          <div class="mt-text">
+            <p class="mt-h">최근일수록 무겁게</p>
+            <p class="mt-line mt-key fc-formula" data-beat="8">2023 : 2024 : 2025 <i>→</i> 가중치 <b class="k-g">1 : 2 : 3</b> <i>→</i> <b class="k-o">예측 증가인원</b></p>
+            <p class="mt-line mt-num fc-ex2" data-beat="9">예) 성탄 명동: 9,381 · 17,376 · 14,426 <i>→</i> <b class="k-g">×1 ×2 ×3</b></p>
+            <p class="mt-line mt-num" data-beat="10"><i>→</i> <b class="k-o">+<span id="fcCount">14,569</span>명</b></p>
+            <p class="mt-line fc-eq" data-beat="10">(9,381×1 + 17,376×2 + 14,426×3) ÷ 6 = 14,569<br><span>성탄 명동, 평소보다 늘어날 하루 평균 인구</span></p>
+          </div>
+          <div class="mt-fig" id="fcFig4"></div>
+        </section>
+        <!-- 단계 5 · 박자 11~12 -->
+        <section class="mt-panel mt-split" data-from="11" data-to="12">
+          <div class="mt-text">
+            <p class="mt-h">상위 30 + 키워드 매칭</p>
+            <p class="mt-line mt-key" data-beat="11">예측 증가인원 순위 <i>→</i> <b class="k-g">상위 30</b></p>
+            <p class="mt-line mt-key" data-beat="12">트렌드 키워드 장소 <i>→</i> <b class="k-o">해당 동에 연결</b></p>
+          </div>
+          <div class="mt-fig fc-mapbox" id="fcFig5"></div>
+        </section>
+        <!-- 단계 6 · 박자 13~16 : 3분류 + 그 외 (사용자 12/18 10:41 확정) -->
+        <section class="mt-panel mt-split" data-from="13" data-to="16">
+          <div class="mt-text">
+            <p class="mt-h">3가지로 분류</p>
+            <p class="mt-line fc-grade" data-beat="13"><span class="fc-chip c1"></span><b class="fc-c1">레드오션</b> <i>→</i> <span class="fc-desc">3년 내내 상위 30, 원래 붐비는 곳</span></p>
+            <p class="mt-line fc-grade" data-beat="14"><span class="fc-chip c2"></span><b class="fc-c2">올해 뜰 곳</b> <i>→</i> <span class="fc-desc">키워드 + 증가</span></p>
+            <p class="mt-line fc-grade" data-beat="15"><span class="fc-chip c3"></span><b class="fc-c3">블루오션</b> <i>→</i> <span class="fc-desc">사람은 줄지만 올해 트렌드와 맞는 곳</span></p>
+            <p class="mt-line fc-grade fc-g5" data-beat="16"><span class="fc-chip c4"></span>그 외</p>
+          </div>
+          <div class="mt-fig fc-mapbox" id="fcFig6"></div>
+        </section>
+      </div>
+
+      <p class="mt-next" id="fcNext">그래서, 이번 연말 서울은 <i class="fc-hi">→</i> ▶</p>
+      <div class="dt-runner" id="fcRunner"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 08 · 대시보드 3(연말 2주) 자리 (id dash2) ═══════════ -->
+<section class="chapter dash" id="dash2" data-chapter="dash2">
+  <div class="stage">
+    <div class="frame dash-frame">
+      <div class="dt-grid-bg"></div>
+      <div class="dash-kicker dt-kicker">08 · DASHBOARD</div>
+      <div class="dash-slot" id="dash2Slot" data-src="https://prod-apnortheast-a.online.tableau.com/t/hyu/views/_2/2" data-filter="일자=2026-12-24" data-sync="일자:F1_TierMap>F2_TopBar,F3_BlueOcean" data-size="1200x700" data-bg="#0B1228"><p>대시보드 3 — 연말 2주</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 08 · 결말 — 러니가 걸어서 2027 정류장에 도착 (js/ch08_ending.js) ═══════════ -->
+<section class="chapter scrolly" id="ch08" data-chapter="ch08_ending" style="--len: 480vh">
+  <div class="stage">
+    <div class="frame" id="ed">
+      <!-- (하늘·배경·눈·러니는 scene.js 가 여기 맨 아래에 넣음) -->
+      <div class="ed-stop" id="edStop"></div>
+      <div class="ed-veil" id="edVeil"></div>
+      <div class="rw-vhs"><div class="rw-scan" style="--glitch:0"></div></div>
+
+      <div class="osd osd-mode" id="edOsdMode">▶ PLAY</div>
+      <div class="osd osd-tc osd-date" id="edOsdTc">2026.12.18</div>
+
+      <!-- 걸으면서 한 줄씩 (12/18 11:58 사용자 지시, 문구 = 환우님 발표안 참고) -->
+      <div class="ed-say">
+        <p class="ed-say-l" id="edSay1">올해 서울이 붐빈 날 → <b class="ed-y">어디서, 왜</b> 붐볐는지 짚어 봤고</p>
+        <p class="ed-say-l" id="edSay2">연말엔 → <b class="ed-r">붐빌 곳</b> 너머 <b class="ed-t">블루오션</b>까지 찾아봤습니다</p>
+      </div>
+
+      <div class="ed-line" id="edLine"><div class="ed-rail"></div><div class="ed-fill" id="edFill"></div></div>
+      <div class="ed-count" id="edCount"></div><!-- 도착 직전 3·2·1 (12:07 사용자 지시) -->
+
+      <!-- 정류장 도착 (오른쪽 위, 차례로) -->
+      <div class="ed-end">
+        <div class="ed-end-title" id="edEnd1">2027 정류장 도착</div>
+        <div class="ed-end-sub" id="edEnd2">내년에도 → <b>RE : PLAY SEOUL</b></div>
+        <div class="ed-end-thx" id="edEnd3">감사합니다</div>
+      </div>
+      <div class="ed-credit" id="edCredit">6팀 · <b>2026 RE : PLAY SEOUL</b></div>
+      <div class="ed-flash" id="edFlash"></div>
+    </div>
+  </div>
+</section>
+
+<script src="js/scrolly.js?v=20261218c"></script>
+<script src="js/scene.js?v=20261218c"></script>
+<script src="js/ch02_rewind.js?v=20261218c"></script>
+<script src="js/ch04_data.js?v=20261218c"></script>
+<script src="js/bridge_lim.js?v=20261218g"></script>
+<script src="js/ch05_method.js?v=20261218c"></script>
+<script src="js/ch06_map.js?v=20261218c"></script>
+<script src="js/ch06_forecast.js?v=20261218c"></script>
+<script src="js/ch08_ending.js?v=20261218f"></script>
+<script src="js/dash_embed.js?v=20261218c"></script>
+</body>
+</html>
