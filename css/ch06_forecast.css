@@ -1,0 +1,40 @@
+/* 06 · FORECAST (섹션 id ch06) + 05·07 대시보드 자리(dash1·dash2)
+   틀(머리·왼쪽 단계 목록·패널·줄 등장/흐려짐)은 04 METHOD 의 .mt-* 를 그대로 쓴다. 여기엔 06 장에만 있는 것만 둔다 */
+#fc { background: radial-gradient(ellipse 80% 70% at 60% 55%, #131D3D, #0B1228 70%); }
+#fc .mt-rail { top: 25%; width: 21%; }
+#fc .mt-step { font-size: calc(1.15cqw + var(--a) * .65cqw); }
+.k-t { color: var(--teal); }
+.fc-hi { font-style: normal; color: var(--mute); }
+
+/* 단계 1 */
+#fc .mt-text .fc-ds { font-size: 1.75cqw; color: #F4F7FF; font-weight: 800; }
+#fc .mt-text .fc-ex { margin-top: .6cqw; padding-left: 1.1cqw; font-size: 1.4cqw; color: var(--mute); font-weight: 700; }
+
+/* 단계 4 */
+#fc .mt-text .fc-formula { font-size: 1.85cqw; }
+#fc .mt-text .fc-ex2 { font-size: 1.85cqw; white-space: nowrap; }
+#fc .mt-text .fc-eq { margin-top: 1.2cqw; font-size: 1.3cqw; line-height: 1.5; color: var(--mute); font-weight: 700; }
+#fc .mt-text .fc-eq span { font-size: 1.15cqw; }
+
+/* 단계 6: 3분류 칩 (12/18) — 레드오션 주황 · 올해 뜰 곳 노랑 · 블루오션 초록 · 그 외 회색 */
+#fc .mt-text .fc-grade { display: flex; align-items: center; gap: 1.1cqw; margin-top: 1.3cqw; font-size: 2cqw; white-space: nowrap; }
+.fc-grade small { font-size: 1.3cqw; color: var(--mute); font-weight: 700; }
+.fc-chip { display: inline-grid; place-items: center; width: 2.4cqw; height: 2.4cqw; flex: none; }
+.fc-chip.c1 { background: #E5484D; }
+.fc-chip.c2 { background: #F2C14E; }
+.fc-chip.c3 { background: #3FC1B0; }
+.fc-chip.c4 { background: #d9d9d9; opacity: .55; }
+#fc .mt-text .fc-grade .fc-desc { font-size: 1.45cqw; font-weight: 700; }
+.fc-c1 { color: #E5484D; } .fc-c2 { color: #F2C14E; } .fc-c3 { color: #3FC1B0; }
+#fc .mt-text .fc-g5 { font-size: 1.6cqw; color: var(--mute); padding-left: .2cqw; }
+
+/* 지도 */
+.fc-mapbox svg { max-height: 100%; }
+
+/* 05·07 대시보드 자리: 빈 16:9 카드. 임베드는 .dash-slot 안에 넣는다 */
+.dash-frame { background: radial-gradient(ellipse 80% 70% at 50% 55%, #131D3D, #0B1228 70%); }
+.dash-kicker { position: absolute; left: 1.5%; top: 1.2%; font-size: 1cqw; }
+.dash-slot { position: absolute; left: 1%; right: 1%; top: 4.5%; bottom: 1%; display: grid; place-items: center;
+  border: 1px dashed rgba(140,151,184,.5); background: rgba(19,29,61,.55); }
+.dash-slot p { margin: 0; font-size: 3cqw; font-weight: 900; color: #F4F7FF; letter-spacing: -.01em; }
+#fc .mt-intro h2 { font-size: 5.2cqw; }

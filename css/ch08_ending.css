@@ -1,0 +1,65 @@
+/* 08 · 결말 — 러니가 걸어서 2027 정류장에 도착 (섹션 id ch08, js/ch08_ending.js)
+   한강 무대·러니는 scene.css, 화면 글자(.osd)는 ch02_rewind.css 를 같이 쓴다 */
+#ed { --glow: 0; }
+
+/* 달: 오른쪽 위는 도착 문구 자리라 이 장에서는 숨김 */
+#ed .rw-moon { display: none; }
+
+/* 걸으면서 한 줄씩 (왼쪽 위) */
+.ed-say { position: absolute; left: 6.5%; top: 13%; }
+.ed-say-l { margin: 0 0 1.1cqw; font-size: 2.3cqw; font-weight: 800; line-height: 1.3; color: #F4F7FF; letter-spacing: -.01em;
+  white-space: nowrap; opacity: 0; text-shadow: 0 .2cqw 1.2cqw rgba(5,9,26,.6); }
+.ed-say-l b { font-weight: 800; }
+.ed-y { color: var(--gold); }
+.ed-t { color: var(--teal); }
+.ed-r { color: #E5484D; }
+
+/* 12.18 ~ 2027 눈금 줄 */
+.ed-line { position: absolute; left: 22%; right: 22%; top: 30.5%; height: 4cqw; transition: opacity .25s; }
+.ed-rail { position: absolute; left: 0; right: 0; top: 1cqw; height: .18cqw; background: rgba(238,241,248,.28); }
+.ed-fill { position: absolute; left: 0; top: 1cqw; height: .18cqw; background: var(--gold); width: 0; }
+.ed-tick { position: absolute; top: .65cqw; width: .9cqw; height: .9cqw; margin-left: -.45cqw; border-radius: 50%;
+  background: #1B2547; border: .16cqw solid rgba(238,241,248,.45); }
+.ed-tick.on { background: var(--gold); border-color: var(--gold); }
+.ed-tick.big { width: 1.3cqw; height: 1.3cqw; margin-left: -.65cqw; top: .45cqw; }
+.ed-tick-lab { position: absolute; top: 2.2cqw; transform: translateX(-50%); white-space: nowrap;
+  font-size: 1.05cqw; color: var(--paper); opacity: .55; font-family: var(--mono); }
+.ed-tick-lab b { display: block; font-family: var(--font); font-weight: 700; font-size: 1cqw; letter-spacing: .02em; }
+.ed-tick-lab.on { opacity: 1; color: var(--gold); }
+
+/* 카운트다운 3·2·1 (도착 직전, 가운데 · 이때 눈금 줄은 숨김) */
+.ed-count { position: absolute; left: 0; right: 0; top: 26%; text-align: center; opacity: 0;
+  font-family: var(--mono); font-weight: 800; font-size: 8cqw; line-height: 1; color: #F4F7FF;
+  text-shadow: 0 0 3cqw rgba(242,193,78,.55); will-change: transform, opacity; }
+
+/* 정류장 (기둥 + 둥근 표지 + 작은 지붕 + 시간표) — 위치는 JS 가 left(%)로 */
+.ed-stop { position: absolute; bottom: 7.5%; width: 22cqw; height: 30cqw; margin-left: -4cqw; will-change: left; }
+.ed-stop svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ed-stop .st-pole { fill: #2C3F72; }
+.ed-stop .st-roof { fill: #26346B; }
+.ed-stop .st-roof-edge { fill: var(--gold); }
+.ed-stop .st-glass { fill: rgba(143,227,214,.10); stroke: rgba(143,227,214,.35); stroke-width: 1.2; }
+.ed-stop .st-bench { fill: #1B2547; }
+.ed-stop .st-board { fill: #131D3D; stroke: rgba(238,241,248,.4); stroke-width: 1.2; }
+.ed-stop .st-board-line { stroke: rgba(238,241,248,.45); stroke-width: 2; }
+.ed-stop .st-sign { fill: #0E1733; stroke: var(--gold); stroke-width: 5; }
+.ed-stop .st-num { fill: var(--gold); font-family: "SF Mono", Menlo, monospace; font-weight: 800; font-size: 30px; }
+.ed-stop .st-cap { fill: #EEF1F8; font-family: "Apple SD Gothic Neo", system-ui, sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 1px; }
+.ed-stop .st-halo { fill: url(#edHalo); opacity: calc(.25 + var(--glow) * .75); }
+.ed-stop .st-lamp { fill: #FFE7A8; opacity: calc(.35 + var(--glow) * .65); }
+
+.ed-flash { position: absolute; inset: 0; background: #FFF8E2; opacity: 0; pointer-events: none; }
+.ed-veil { position: absolute; inset: 0; pointer-events: none; opacity: 0; /* 위쪽 글자 읽히게 늘 깔림(JS) */
+  background: linear-gradient(180deg, rgba(5,9,26,.55) 0%, rgba(5,9,26,.25) 45%, rgba(5,9,26,0) 70%); }
+
+/* 정류장 도착 (오른쪽 위, 차례로) */
+.ed-end { position: absolute; right: 5.5%; top: 12%; text-align: right; }
+.ed-end > div { opacity: 0; white-space: nowrap; }
+.ed-end-title { font-size: 4.6cqw; font-weight: 900; line-height: 1.15; color: var(--gold); letter-spacing: -.01em;
+  text-shadow: 0 0 2cqw rgba(242,193,78,.35); }
+.ed-end-sub { margin-top: .9cqw; font-size: 2.1cqw; font-weight: 500; color: #F4F7FF; }
+.ed-end-sub b { color: var(--teal); font-weight: 800; }
+.ed-end-thx { margin-top: 1.4cqw; font-size: 1.5cqw; color: rgba(238,241,248,.8); letter-spacing: .08em; }
+.ed-credit { position: absolute; right: 3.2%; bottom: 4%; font-family: var(--mono); font-size: 1.3cqw;
+  letter-spacing: .12em; color: var(--paper); opacity: 0; }
+.ed-credit b { color: var(--gold); }

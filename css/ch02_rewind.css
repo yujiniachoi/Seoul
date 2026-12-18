@@ -1,0 +1,36 @@
+/* 02 · 시간이 뒤로 띠로리로리 — 모든 움직임은 스크롤 진행도로만 정해진다(자동 재생 없음)
+   계절색 변수(--sky-top 등)는 js/ch02_rewind.js 가 날짜에 맞춰 바꾼다 */
+/* VHS */
+.rw-vhs { position: absolute; inset: 0; pointer-events: none; }
+.rw-scan { position: absolute; inset: 0; opacity: calc(.18 + var(--glitch) * .5);
+  background: repeating-linear-gradient(180deg, rgba(0,0,0,.35) 0 1px, transparent 1px 3px); }
+.rw-band { position: absolute; left: 0; right: 0; height: 9%; opacity: calc(var(--glitch) * .9);
+  background: linear-gradient(180deg, transparent, rgba(255,255,255,.22) 40%, rgba(160,220,255,.12) 60%, transparent);
+  mix-blend-mode: screen; }
+.rw-tears .tear { position: absolute; left: 0; width: 100%; mix-blend-mode: screen;
+  background: linear-gradient(90deg, rgba(255,40,110,.0), rgba(255,40,110,.35) 20%, rgba(60,220,255,.35) 70%, rgba(60,220,255,0)); }
+.scene .rw-world-fx { filter: drop-shadow(var(--rgb) 0 0 rgba(255,40,110,.55)) drop-shadow(calc(var(--rgb) * -1) 0 0 rgba(60,220,255,.55)); }
+.rw-flash { position: absolute; inset: 0; background: #FFF8E2; opacity: 0; pointer-events: none; }
+
+/* 화면 글자 */
+.osd { position: absolute; font-family: var(--mono); font-weight: 700; color: #F4F7FF; font-size: 1.7cqw;
+  letter-spacing: .08em; text-shadow: .12cqw 0 rgba(255,40,110,.6), -.12cqw 0 rgba(60,220,255,.6); }
+.osd-mode { left: 3.2%; top: 5%; }
+.osd-tc   { right: 3.2%; top: 5%; opacity: .8; }
+.rw-date { position: absolute; left: 0; right: 0; top: 8.5%; text-align: center; }
+.rw-date-num { font-family: var(--mono); font-weight: 800; font-size: 6.4cqw; letter-spacing: .04em; color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 2cqw rgba(0,0,0,.35), var(--rgb) 0 rgba(255,40,110,.7), calc(var(--rgb) * -1) 0 rgba(60,220,255,.7); }
+.rw-date-sub { margin-top: .4cqw; font-size: 1.4cqw; letter-spacing: .3em; color: var(--paper); opacity: .75; }
+
+.rw-rewind { position: absolute; left: 50%; top: 31%; transform: translateX(-50%);
+  font-family: var(--mono); font-weight: 800; font-size: 3.2cqw; letter-spacing: .12em; color: #F4F7FF;
+  padding: .5cqw 1.6cqw; border: .25cqw solid #F4F7FF; opacity: 0;
+  text-shadow: .25cqw 0 rgba(255,40,110,.8), -.25cqw 0 rgba(60,220,255,.8); }
+.rw-rewind-ico { color: var(--orange); }
+
+.rw-arrive { position: absolute; left: 0; right: 0; top: 8.5%; text-align: center; opacity: 0; }
+.rw-arrive-date { font-family: var(--mono); font-weight: 800; font-size: 6.4cqw; color: var(--teal); letter-spacing: .06em; }
+.rw-arrive-line { margin-top: .6cqw; font-size: 2.6cqw; font-weight: 700; color: #F4F7FF; }
+#rw { --glitch: 0; --rgb: 0px; }
+.osd-tc.osd-date { color: var(--teal); opacity: 1; }

@@ -1,0 +1,9 @@
+/* 01 · 인사 — 2장 첫 화면과 같은 겨울 밤 한강 무대 위에 두 줄이 스크롤로 떠오른다 */
+.hi-text { position: absolute; left: 0; right: 0; top: 14%; text-align: center; }
+.hi-l1, .hi-l2 { margin: 0; opacity: 0; will-change: transform, opacity; }
+.hi-l1 { font-size: 5cqw; font-weight: 800; letter-spacing: -.01em; color: #F4F7FF;
+  text-shadow: 0 .3cqw 2cqw rgba(5,9,26,.6); }
+.hi-l2 { margin-top: 1.6cqw; font-size: 2.2cqw; font-weight: 600; color: var(--gold); letter-spacing: .02em;
+  text-shadow: 0 .2cqw 1.4cqw rgba(5,9,26,.6); }
+.hi-hint { position: absolute; left: 0; right: 0; bottom: 3%; text-align: center; font-size: 1.2cqw; color: var(--mute);
+  letter-spacing: .2em; }

@@ -1,0 +1,61 @@
+/* 04 · METHOD — '붐볐다'의 기준 (섹션 id ch05)
+   스크롤 한 칸 = 정보 하나. 패널은 --a(활성도), 줄은 --r(등장도)·--dim(다음 줄이 나오면 흐려짐)으로만 바뀐다.
+   값은 js/ch05_method.js 가 스크롤 박자(beat)로 정함 */
+#mt { background: radial-gradient(ellipse 80% 70% at 60% 55%, #131D3D, #0B1228 70%); }
+.mt-head { position: absolute; left: 5%; top: 6%; right: 5%; opacity: 0; }
+.mt-title { margin: .5cqw 0 0; font-size: 2.6cqw; font-weight: 800; color: #F4F7FF; letter-spacing: -.01em; }
+.mt-intro { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; }
+.mt-intro .dt-kicker { font-size: 1.6cqw; }
+.mt-intro h2 { margin: 1cqw 0 0; font-size: 6.4cqw; font-weight: 900; color: #F4F7FF; letter-spacing: -.02em; }
+
+/* 왼쪽 단계 목록 (03 DATA 장 방식: 지금 단계만 크게, 지난 단계는 작게 접힘) */
+.mt-rail { position: absolute; left: 5%; top: 27%; width: 19%; border-left: 2px solid rgba(140,151,184,.25); opacity: 0; }
+.mt-step { --a: 0; --done: 0; position: relative; display: flex; align-items: center; gap: .9cqw;
+  padding: calc(.6cqw + var(--a) * .5cqw) 0 calc(.6cqw + var(--a) * .5cqw) 1.3cqw;
+  font-size: calc(1.3cqw + var(--a) * .7cqw); font-weight: 800; color: #F4F7FF; opacity: calc(.4 + var(--a) * .6); }
+.mt-step::before { content: ""; position: absolute; left: -2px; top: 0; bottom: 0; width: 2px; background: var(--gold); transform: scaleY(var(--a)); transform-origin: top; }
+.mt-step .n { display: inline-grid; place-items: center; width: 2cqw; height: 2cqw; border-radius: 50%; flex: none;
+  font-family: var(--mono); font-size: 1cqw; border: 1px solid var(--gold);
+  background: color-mix(in srgb, var(--gold) calc(var(--a) * 100%), transparent);
+  color: color-mix(in srgb, #0B1228 calc(var(--a) * 100%), var(--gold)); }
+
+/* 단계 패널 */
+.mt-stage { position: absolute; left: 28%; right: 4.5%; top: 22%; bottom: 9%; }
+.mt-panel { --a: 0; position: absolute; inset: 0; opacity: var(--a); pointer-events: none; word-break: keep-all;
+  transform: translateY(calc((1 - var(--a)) * 1.5cqw)); }
+.mt-split { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3cqw; align-items: center; }
+.mt-text p { margin: 0; }
+.mt-h { margin: 0; font-size: 3.4cqw; font-weight: 900; color: #F4F7FF; letter-spacing: -.02em; }
+.mt-line { --r: 0; --dim: 0; opacity: calc(var(--r) * (1 - var(--dim) * .6));
+  transform: translateY(calc((1 - var(--r)) * 1.5cqw)); }
+.mt-text .mt-line { margin-top: 1.6cqw; font-size: 2.3cqw; font-weight: 800; color: #F4F7FF; line-height: 1.35; }
+.mt-text .mt-line i { font-style: normal; color: var(--mute); font-weight: 700; margin: 0 .2em; }
+.mt-text .mt-key { font-size: 2.2cqw; white-space: nowrap; }
+.mt-text .mt-sub { font-size: 1.7cqw; font-weight: 700; color: #DDE3F3; }
+.k-g { color: var(--gold); } .k-o { color: var(--orange); }
+.mt-fig { position: relative; height: 100%; display: grid; place-items: center; }
+.mt-fig svg { width: 100%; height: auto; max-height: 100%; overflow: visible; }
+
+/* 단계 3 표 */
+.mt-cond { display: inline-block; margin-left: 1cqw; font-size: 1.7cqw; font-weight: 700; color: var(--mute); }
+.mt-table { margin-top: 3.5cqw; width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.mt-table th, .mt-table td { text-align: left; padding: 1.6cqw 1.6cqw; border-bottom: 1px solid rgba(140,151,184,.25); }
+.mt-table thead th { font-size: 1.6cqw; color: var(--mute); font-weight: 700; border-bottom: 2px solid rgba(140,151,184,.45); }
+.mt-table thead th.big { color: var(--orange); }
+.mt-table tbody th { font-size: 2.1cqw; color: #F4F7FF; font-weight: 800; width: 24%; }
+.mt-table td { font-size: 2.7cqw; font-weight: 900; color: var(--gold); }
+.mt-table td.big { color: var(--orange); }
+
+/* 단계 5 */
+.mt-text .mt-num { font-size: 3cqw; font-variant-numeric: tabular-nums; }
+.mt-emph { display: flex; flex-wrap: wrap; gap: .8cqw; }
+.mt-emph span { padding: .4cqw 1.1cqw; font-size: 2.1cqw; font-weight: 900; color: var(--orange); border: 1px solid var(--orange); }
+.mt-emph span.hot { background: var(--orange); color: #0B1228; }
+.mt-text .mt-event { margin-top: 1cqw; font-size: 1.9cqw; color: var(--gold); }
+
+/* 마지막 연결 줄 */
+.mt-next { position: absolute; left: 0; right: 0; top: 50%; margin: 0; transform: translateY(-50%); text-align: center;
+  font-size: 3.4cqw; font-weight: 900; color: #F4F7FF; opacity: 0; }
+
+/* 박자 5 공휴일·연휴 줄 아래 작은 예시·설명 (12/18 12:24) */
+.mt-text .mt-note { margin-top: .7cqw; font-size: 1.02cqw; font-weight: 500; line-height: 1.6; color: #A3ADC6; }

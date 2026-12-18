@@ -1,0 +1,52 @@
+/* 발표 공통 틀 — 모든 챕터가 쓴다
+   톤: 어두운 남색 바탕 + 금색 / 청록 / 주황 강조 */
+:root {
+  --ink-bg:   #0B1228;
+  --ink-bg-2: #131D3D;
+  --gold:     #F2C14E;
+  --teal:     #3FC1B0;
+  --orange:   #F08A3C;
+  --paper:    #EEF1F8;
+  --mute:     #8C97B8;
+  --font: "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", system-ui, sans-serif;
+  --mono: "SF Mono", Menlo, "Courier New", monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #05091A; color: var(--paper); font-family: var(--font); }
+html { scroll-behavior: auto; }
+
+/* 챕터 하나 = 화면 하나 이상. scrolly 챕터는 --len 만큼 길고 안쪽 stage 가 고정됨 */
+.chapter { position: relative; }
+.chapter.scrolly { height: var(--len, 400vh); }
+.stage {
+  position: sticky; top: 0;
+  height: 100vh; width: 100%;
+  display: grid; place-items: center;
+  overflow: hidden;
+  background: #05091A;
+}
+.chapter:not(.scrolly) .stage { position: relative; }
+
+/* 16:9 무대. 안쪽 크기는 cqw(무대 너비의 1%) 단위로 쓴다 */
+.frame {
+  position: relative;
+  width: min(100vw, calc(100vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  container-type: size;
+  overflow: hidden;
+  background: var(--ink-bg);
+}
+
+/* 빈 챕터 자리 */
+.placeholder {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.4cqw;
+  background: radial-gradient(ellipse at 50% 60%, var(--ink-bg-2), var(--ink-bg) 70%);
+  outline: 1px dashed rgba(140,151,184,.35); outline-offset: -2cqw;
+}
+.ph-kicker { font-family: var(--mono); color: var(--gold); font-size: 1.4cqw; letter-spacing: .3em; }
+.ph-title  { margin: 0; font-size: 4.6cqw; font-weight: 800; letter-spacing: -.01em; }
+.ph-note   { margin: 0; color: var(--mute); font-size: 1.2cqw; }
+
+/* 캡처 모드(?shot=): 대상 챕터만 화면에 고정 */
+.shot-mode .chapter { display: none; }
+.shot-mode .chapter.shot-target { display: block; height: 100vh; }

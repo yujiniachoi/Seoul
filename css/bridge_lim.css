@@ -1,0 +1,10 @@
+/* 브리지(장 번호 없음) — 대시보드 1의 한계 (섹션 id lim0, js/bridge_lim.js). 04 대시보드 1 → 05 METHOD 사이 */
+.lim-frame { background: radial-gradient(ellipse 80% 70% at 50% 55%, #131D3D, #0B1228 70%); }
+.lim-box { position: absolute; left: 12%; right: 8%; top: 50%; transform: translateY(-50%); }
+.lim-head { font-family: var(--mono); color: var(--gold); font-size: 1.4cqw; letter-spacing: .3em; margin-bottom: 2.4cqw; opacity: 0; }
+.lim-l { margin: 0; font-size: 2.6cqw; font-weight: 800; line-height: 1.35; color: #F4F7FF; letter-spacing: -.01em;
+  white-space: nowrap; opacity: 0; }
+.lim-l b { font-weight: 800; }
+.lim-r { color: #E5484D; }
+.lim-t { color: var(--teal); }
+.lim-sub { margin: .5cqw 0 2.6cqw; font-size: 1.4cqw; color: rgba(238,241,248,.6); opacity: 0; }

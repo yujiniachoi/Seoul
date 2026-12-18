@@ -1,0 +1,53 @@
+/* 겨울 밤 한강 무대 (1·2·3장 공통) — js/scene.js 가 그린다. 계절색 변수는 JS 가 바꾼다 */
+.scene {
+  --sky-top: #0B1430; --sky-bot: #1F2F5E;
+  --far: #22335F; --far-2: #2B3E70; --mid: #18254A; --near: #0E1733; --water: #12204A;
+  --accent: #F2C14E; --win: #F2C14E;
+  --glitch: 0; --rgb: 0px;
+}
+
+.rw-sky { position: absolute; inset: 0;
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bot) 62%, var(--sky-bot) 100%); }
+.rw-moon { position: absolute; right: 13%; top: 11%; width: 6.5cqw; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 38% 38%, #FFF6D8, #F2D27A 60%, #D9A93C);
+  box-shadow: 0 0 4cqw 1cqw rgba(242,193,78,.25); }
+
+/* 배경 겹 */
+.rw-layer { position: absolute; left: 0; width: 100%; }
+.rw-track { position: absolute; inset: 0; width: 200%; display: flex; will-change: transform; }
+.rw-track svg { width: 50%; height: 100%; display: block; flex: none; }
+.rw-far  { top: 22%;   height: 40%; }
+.rw-mid  { top: 46%;   height: 22%; }
+.rw-near { top: 50%;   height: 50%; }
+.rw-water { position: absolute; left: 0; right: 0; top: 61.5%; height: 18.5%;
+  background:
+    repeating-linear-gradient(180deg, rgba(255,255,255,.05) 0 2px, transparent 2px 9px),
+    linear-gradient(180deg, var(--water), var(--near)); }
+
+.c-far   { fill: var(--far); }
+.c-far2  { fill: var(--far-2); }
+.c-mid   { fill: var(--mid); }
+.c-near  { fill: var(--near); }
+.c-win   { fill: var(--win); opacity: .55; }
+.c-acc   { fill: var(--accent); }
+.c-lamp  { fill: #FFE7A8; }
+.c-glow  { fill: url(#lampGlow); }
+.s-mid   { stroke: var(--mid); fill: none; }
+.s-rail  { stroke: var(--far-2); fill: none; }
+
+/* 입자 */
+.rw-particles { position: absolute; inset: 0; pointer-events: none; }
+.pt { position: absolute; left: 0; top: 0; will-change: transform; }
+.season-snow   .pt { width: .55cqw; height: .55cqw; border-radius: 50%; background: #F4F7FF; opacity: .85; }
+.season-petal  .pt { width: .8cqw;  height: .5cqw;  border-radius: 60% 0 60% 0; background: #F4A6C0; opacity: .9; }
+.season-leaf   .pt { width: .8cqw;  height: .8cqw;  border-radius: 0 70% 0 70%; background: #F08A3C; opacity: .9; }
+.season-rain   .pt { width: .12cqw; height: 1.6cqw; border-radius: 1px; background: #8FE3D6; opacity: .55; }
+
+/* 캐릭터 */
+.rw-runner { position: absolute; left: 34%; bottom: 7.5%; width: 9cqw; height: 12cqw; will-change: transform; }
+.runner-svg, .runner-img { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.runner-img { object-fit: contain; object-position: bottom center; }
+.rw-shadow { position: absolute; left: 22%; right: 22%; bottom: -.4cqw; height: .9cqw; border-radius: 50%;
+  background: rgba(0,0,0,.35); }
+
+.scene-base { position: absolute; inset: 0; }

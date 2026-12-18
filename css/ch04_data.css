@@ -1,0 +1,87 @@
+/* 04 · 어떤 데이터를 어떤 목적으로 썼나
+   남색 바탕 + 가는 선 카드. 카테고리 색: ① 지도 청록 / ② 인구 금색 / ③ 행사 주황
+   크기·투명도는 js/ch04_data.js 가 스크롤 진행도로 정한 --a(활성도)·--r(등장도) 값으로만 바뀐다 */
+#dt { background: radial-gradient(ellipse 80% 70% at 60% 55%, #131D3D, #0B1228 70%); }
+.dt-grid-bg { position: absolute; inset: 0; opacity: .35;
+  background-image: linear-gradient(rgba(140,151,184,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(140,151,184,.08) 1px, transparent 1px);
+  background-size: 2.5cqw 2.5cqw; }
+
+.dt-head { position: absolute; left: 5%; top: 6%; }
+.dt-kicker { font-family: var(--mono); color: var(--gold); font-size: 1.1cqw; letter-spacing: .3em; }
+.dt-title { margin: .5cqw 0 0; font-size: 2.6cqw; font-weight: 800; color: #F4F7FF; letter-spacing: -.01em; }
+
+/* 왼쪽 카테고리 목록: 활성(--a=1)이면 크게, 아니면 작게 접힘 */
+.dt-rail { position: absolute; left: 5%; top: 25%; width: 23%; }
+.dt-cat { --a: 0; --c: var(--teal); position: relative; padding: calc(.7cqw + var(--a) * .8cqw) 0 calc(.7cqw + var(--a) * .8cqw) 1.4cqw;
+  border-left: 2px solid rgba(140,151,184,.25); opacity: calc(.45 + var(--a) * .55); }
+.dt-cat::before { content: ""; position: absolute; left: -2px; top: 0; bottom: 0; width: 2px; background: var(--c);
+  transform-origin: top; transform: scaleY(var(--a)); }
+.dt-cat-row { display: flex; align-items: center; gap: .8cqw; }
+.dt-cat svg { width: calc(1.6cqw + var(--a) * 1.8cqw); height: auto; flex: none; color: var(--c); }
+.dt-cat-num { font-family: var(--mono); font-size: calc(1cqw + var(--a) * .3cqw); color: var(--c); }
+.dt-cat-name { font-size: calc(1.4cqw + var(--a) * 1.5cqw); font-weight: 800; color: #F4F7FF; white-space: nowrap; }
+.dt-cat-role { margin-top: .4cqw; font-size: 1.15cqw; color: #C9D3EE; line-height: 1.45;
+  max-height: calc(var(--a) * 6cqw); overflow: hidden; opacity: var(--a); }
+.dt-cat-role b { color: var(--c); font-weight: 700; }
+.dt-cat-done { font-family: var(--mono); font-size: .9cqw; color: var(--mute); margin-left: auto; opacity: var(--done, 0); }
+
+/* 오른쪽 카드 무대: 카테고리마다 카드 1~2장이 무대를 꽉 채운다 */
+.dt-stage { position: absolute; left: 31%; right: 4.5%; top: 21%; bottom: 9%; }
+.dt-group { --a: 0; position: absolute; inset: 0; display: grid; gap: 1.6cqw; opacity: var(--a); pointer-events: none;
+  grid-template-columns: 1fr 1fr; }
+.dt-g3 { grid-template-columns: 1fr; }
+
+.dt-card { --r: 0; --c: var(--teal); position: relative; padding: 2cqw 2.2cqw; min-height: 0;
+  display: flex; flex-direction: column;
+  border: 1px solid rgba(140,151,184,.28); border-top: 3px solid var(--c);
+  background: rgba(8,14,34,.72); opacity: var(--r); transform: translateY(calc((1 - var(--r)) * 2.5cqw)); }
+.dt-card-tag { font-family: var(--mono); font-size: 1.1cqw; color: var(--c); letter-spacing: .12em; }
+.dt-card-name { margin-top: .5cqw; font-size: 2.5cqw; font-weight: 800; color: #F4F7FF; letter-spacing: -.01em; }
+.dt-card-fig { margin-top: .8cqw; font-size: 4.6cqw; font-weight: 900; color: var(--c); line-height: 1.05;
+  font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.dt-card-fig small { font-size: .5em; font-weight: 700; margin-left: .15em; }
+.dt-use { margin-top: 1.4cqw; font-size: 1.75cqw; line-height: 1.45; color: #DDE3F3; }
+.dt-use b { color: #F4F7FF; font-weight: 800; box-shadow: inset 0 -.45em 0 color-mix(in srgb, var(--c) 35%, transparent); }
+.dt-dl { margin: auto 0 0; padding-top: 1.2cqw; border-top: 1px solid rgba(140,151,184,.22);
+  display: grid; grid-template-columns: 3.4cqw 1fr; gap: .8cqw .8cqw; align-items: center; }
+.dt-dl dt { font-family: var(--mono); font-size: 1cqw; color: var(--mute); letter-spacing: .08em; }
+.dt-dl dd { margin: 0; font-size: 1.2cqw; color: #DDE3F3; line-height: 1.4; display: flex; flex-wrap: wrap; gap: .5cqw 1.2cqw; }
+.dt-src { display: inline-flex; align-items: center; gap: .6cqw; }
+.dt-src-d { color: #C9D3EE; }
+.dt-note { margin-top: .8cqw; font-size: .95cqw; color: var(--mute); line-height: 1.4; }
+
+/* 출처 배지: 제공 = 금색 채움 / 외부 = 청록 테두리 */
+.dt-badge { display: inline-block; padding: .2cqw .7cqw; font-size: 1cqw; font-weight: 800; letter-spacing: .02em; white-space: nowrap; }
+.dt-badge-tab { background: var(--gold); color: #0B1228; border: 1px solid var(--gold); }
+.dt-badge-ext { color: var(--teal); border: 1px solid var(--teal); }
+.dt-legend { position: absolute; right: 4.5%; top: 12%; display: flex; align-items: center; gap: .7cqw; font-size: 1cqw; color: var(--mute); }
+.dt-legend .dt-badge { font-size: .9cqw; }
+.dt-legend .gap { width: 1.4cqw; }
+
+/* ③ 예시 태그 */
+.dt-tags { margin-top: 1.8cqw; display: flex; flex-wrap: wrap; gap: 1cqw; }
+.dt-tags span { padding: .6cqw 1.4cqw; font-size: 1.9cqw; font-weight: 800; color: #F4F7FF;
+  border: 1px solid color-mix(in srgb, var(--c) 70%, transparent); background: color-mix(in srgb, var(--c) 12%, transparent); border-radius: 999px; }
+.dt-fig-text { font-size: 3.3cqw; letter-spacing: -.01em; }
+.dt-wide .dt-tags { margin-top: 3cqw; gap: 1.6cqw 1.4cqw; }
+.dt-wide .dt-tags span { font-size: 2.8cqw; padding: .9cqw 2cqw; }
+
+/* 정리 화면 */
+.dt-sum { --a: 0; position: absolute; inset: 0; opacity: var(--a); pointer-events: none; }
+.dt-sum-cols { position: absolute; left: 5%; right: 5%; top: 23%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2cqw; }
+.dt-sum-col { --r: 0; --c: var(--teal); border-top: 2px solid var(--c); padding-top: 1cqw; opacity: var(--r);
+  transform: translateY(calc((1 - var(--r)) * 2cqw)); }
+.dt-sum-col svg { width: 3cqw; color: var(--c); }
+.dt-sum-col h3 { margin: .5cqw 0 0; font-size: 2cqw; font-weight: 800; color: #F4F7FF; }
+.dt-sum-col h3 span { font-family: var(--mono); font-size: 1.1cqw; color: var(--c); margin-right: .6cqw; }
+.dt-sum-col p { margin: .5cqw 0 0; font-size: 1.15cqw; color: #C9D3EE; line-height: 1.5; }
+.dt-sum-col p b { color: var(--c); font-variant-numeric: tabular-nums; }
+.dt-sum-art { position: absolute; left: 50%; top: 45%; width: 40cqw; transform: translateX(-50%); }
+.dt-sum-art svg { width: 100%; height: auto; display: block; overflow: visible; }
+.dt-sum-line { position: absolute; left: 0; right: 0; bottom: 7%; text-align: center; font-size: 2.6cqw; font-weight: 800; color: #F4F7FF; opacity: 0; }
+.dt-sum-line em { font-style: normal; }
+.dt-sum-line .k1 { color: var(--teal); } .dt-sum-line .k2 { color: var(--gold); } .dt-sum-line .k3 { color: var(--orange); }
+
+/* 러니: 구석에 작게 */
+.dt-runner { position: absolute; right: 2.2%; bottom: 3%; width: 4.2cqw; height: 5.6cqw; }
+.dt-runner .rw-runner { left: 0; bottom: 0; width: 100%; height: 100%; }
